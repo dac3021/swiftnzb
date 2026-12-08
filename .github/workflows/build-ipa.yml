@@ -12,9 +12,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Debug layout
-        run: ls -la && find . -maxdepth 4 \( -name "*.xcodeproj" -o -name "*.xcworkspace" -o -name "project.yml" -o -name "Package.swift" \)
+      
+  
 
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      
       - name: Build unsigned iOS app
         run: |
           PROJ=$(find . -maxdepth 2 -name "*.xcodeproj" | head -n 1)
