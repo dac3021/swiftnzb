@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Debug layout
+        run: ls -la && find . -maxdepth 4 \( -name "*.xcodeproj" -o -name "*.xcworkspace" -o -name "project.yml" -o -name "Package.swift" \)
 
       - name: Build unsigned iOS app
         run: |
