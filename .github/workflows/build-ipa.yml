@@ -23,7 +23,7 @@ jobs:
       - name: Build unsigned iOS app
         run: |
           PROJ=$(find . -maxdepth 2 -name "*.xcodeproj" | head -n 1)
-          SCHEME=$(xcodebuild -project "$PROJ" -list -json | python3 -c "import sys, json; print(json.load(sys.stdin)['project']['schemes'][0])")
+          SCHEME="SwiftNZB"
           xcodebuild \
             -project "$PROJ" \
             -scheme "$SCHEME" \
